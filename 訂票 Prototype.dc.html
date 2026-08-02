@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <link rel="stylesheet" href="_ds/ds-96e2d8ea-33c1-4312-89f4-4dae30e423fa/tokens/fonts.css">
+  <link rel="stylesheet" href="_ds/ds-96e2d8ea-33c1-4312-89f4-4dae30e423fa/figma-src/fig-tokens.css">
+  <link rel="stylesheet" href="_ds/ds-96e2d8ea-33c1-4312-89f4-4dae30e423fa/figma-src/fig-typography.css">
+  <link rel="stylesheet" href="_ds/ds-96e2d8ea-33c1-4312-89f4-4dae30e423fa/tokens/colors.css">
+  <link rel="stylesheet" href="_ds/ds-96e2d8ea-33c1-4312-89f4-4dae30e423fa/tokens/typography.css">
+  <link rel="stylesheet" href="_ds/ds-96e2d8ea-33c1-4312-89f4-4dae30e423fa/tokens/spacing.css">
+  <link rel="stylesheet" href="_ds/ds-96e2d8ea-33c1-4312-89f4-4dae30e423fa/tokens/radii.css">
+  <link rel="stylesheet" href="_ds/ds-96e2d8ea-33c1-4312-89f4-4dae30e423fa/tokens/elevation.css">
+  <link rel="stylesheet" href="_ds/ds-96e2d8ea-33c1-4312-89f4-4dae30e423fa/tokens/layout.css">
+  <link rel="stylesheet" href="_ds/ds-96e2d8ea-33c1-4312-89f4-4dae30e423fa/tokens/base.css">
+  <link rel="stylesheet" href="_ds/ds-96e2d8ea-33c1-4312-89f4-4dae30e423fa/assets/icons.css">
+  <link rel="stylesheet" href="_ds/ds-96e2d8ea-33c1-4312-89f4-4dae30e423fa/styles.css">
+  <script src="_ds/ds-96e2d8ea-33c1-4312-89f4-4dae30e423fa/_ds_bundle.js"></script>
+  <style>
+    html, body { margin: 0; padding: 0; background: #0b0a16; }
+    a { color: #04B1D4; text-decoration: none; }
+    a:hover { color: #5ED4EA; }
+    input::placeholder { color: #8E8E93; }
+    .amb-arcglow svg { overflow: visible; }
+    .amb-img--barcode { background-size: 100% 100%; }
+    .amb-arcglow .sc-host-x > div > div:first-child > svg { filter: drop-shadow(0 0 8px rgba(4, 177, 212, 0.75)); }
+    .amb-noscroll { scrollbar-width: none; -ms-overflow-style: none; }
+    .amb-noscroll::-webkit-scrollbar { display: none; width: 0; height: 0; }
+    @keyframes ambScreenIn { from { opacity: 0; transform: translateX(20px); } to { opacity: 1; transform: none; } }
+    @keyframes ambFadeIn { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes ambSheetUp { from { transform: translateY(100%); } to { transform: none; } }
+  </style>
+</helmet>
+<div style="min-height: 100dvh; display: flex; justify-content: center; align-items: center; background: #0b0a16;">
+  <div style="position: relative; width: 100%; max-width: 393px; height: 100dvh; max-height: 852px; overflow: hidden; background: var(--surface-app, #171626); font-family: var(--font-tc, 'Noto Sans TC', sans-serif);">
+
+    <sc-if value="{{ isHome }}" hint-placeholder-val="{{ true }}">
+      <div data-screen-label="首頁" style="position: absolute; inset: 0; display: flex; flex-direction: column; background: #171626; animation: ambScreenIn 240ms cubic-bezier(.2,0,0,1);">
+        <x-import component-from-global-scope="AmbassadorDesignSystem_96e2d8.AppHeader" variant="home" hint-size="100%,96px"></x-import>
+        <div class="amb-noscroll" style="flex: 1; min-height: 0; overflow-y: auto; overflow-x: hidden; -webkit-overflow-scrolling: touch; padding: 16px 0 24px; display: flex; flex-direction: column; gap: 16px;">
+          <div style="flex-shrink: 0; padding: 0 20px; display: flex; flex-direction: column; gap: 12px; align-items: center;">
+            <img src="uploads/國賓60.jpg" alt="國賓大戲院 60週年慈善影展" style="width: 100%; border-radius: 10px; display: block;">
+            <div style="display: flex; gap: 12px; align-items: center;">
+              <span style="width: 8px; height: 8px; border-radius: 100px; background: #04B1D4;"></span>
+              <span style="width: 8px; height: 8px; border-radius: 100px; background: #515155;"></span>
+              <span style="width: 8px; height: 8px; border-radius: 100px; background: #515155;"></span>
+            </div>
+          </div>
+          <div style="flex-shrink: 0; display: flex; justify-content: space-between; align-items: baseline; padding: 0 20px;">
+            <span style="font-weight: 700; font-size: 24px; line-height: 1.2; letter-spacing: 0.04em; color: #FFFFFF;">現正熱映</span>
+            <span style="font-size: 16px; line-height: 1.5; letter-spacing: 0.02em; color: #04B1D4; cursor: pointer;">查看更多</span>
+          </div>
+          <div class="amb-noscroll" onPointerDown="{{ dragScroll }}" onClickCapture="{{ rowClickCapture }}" style="flex-shrink: 0; display: flex; gap: 12px; overflow-x: auto; margin: 0 20px; padding: 0; scroll-snap-type: x mandatory; touch-action: pan-x pan-y; -webkit-overflow-scrolling: touch; cursor: grab;">
+            <sc-for list="{{ films }}" as="f" hint-placeholder-count="5">
+              <div style="width: 172px; flex-shrink: 0; scroll-snap-align: start;">
+                <x-import component-from-global-scope="AmbassadorDesignSystem_96e2d8.MovieCard" title="{{ f.zh }}" subtitle="{{ f.en }}" poster="{{ f.poster }}" width="100%" onClick="{{ f.onOpen }}" hint-size="170px,290px"></x-import>
+              </div>
+            </sc-for>
+          </div>
+          <div style="flex-shrink: 0; display: flex; justify-content: space-between; align-items: baseline; padding: 0 20px; margin-top: 8px;">
+            <span style="font-weight: 700; font-size: 24px; line-height: 1.2; letter-spacing: 0.04em; color: #FFFFFF;">國賓60</span>
+            <span style="font-size: 16px; line-height: 1.5; letter-spacing: 0.02em; color: #04B1D4; cursor: pointer;">查看更多</span>
+          </div>
+          <div class="amb-noscroll" onPointerDown="{{ dragScroll }}" onClickCapture="{{ rowClickCapture }}" style="flex-shrink: 0; display: flex; gap: 12px; overflow-x: auto; margin: 0 20px; padding: 0; scroll-snap-type: x mandatory; touch-action: pan-x pan-y; -webkit-overflow-scrolling: touch; cursor: grab;">
+            <sc-for list="{{ films60 }}" as="f" hint-placeholder-count="2">
+              <div style="width: 172px; flex-shrink: 0; scroll-snap-align: start;">
+                <x-import component-from-global-scope="AmbassadorDesignSystem_96e2d8.MovieCard" title="{{ f.zh }}" subtitle="{{ f.en }}" poster="{{ f.poster }}" width="100%" onClick="{{ f.onOpen }}" hint-size="170px,290px"></x-import>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+        <x-import component-from-global-scope="AmbassadorDesignSystem_96e2d8.TabBar" active="{{ tab }}" onSelect="{{ onTab }}" hint-size="100%,96px"></x-import>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ isDetail }}" hint-placeholder-val="{{ false }}">
+      <div data-screen-label="電影介紹" style="position: absolute; inset: 0; display: flex; flex-direction: column; background: #171626; animation: ambScreenIn 240ms cubic-bezier(.2,0,0,1);">
+        <x-import component-from-global-scope="AmbassadorDesignSystem_96e2d8.AppHeader" variant="detail" onBack="{{ backHome }}" hint-size="100%,96px"></x-import>
+        <div class="amb-noscroll" style="flex: 1; min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch;">
+          <div style="display: flex; flex-direction: column; align-items: center; gap: 12px; padding: 12px 20px 24px;">
+            <div role="img" aria-label="電影海報" style="width: 200px; aspect-ratio: 200 / 283; background-size: cover; background-position: center; background-image: {{ filmPosterCss }};"></div>
+            <span style="font-family: var(--font-latin, 'Open Sans', sans-serif); font-weight: 700; font-size: 32px; line-height: 1.2; color: #FFFFFF; text-align: center;">{{ detailTitle }}</span>
+            <span style="font-size: 16px; line-height: 1; color: #8E8E93; text-align: center;">{{ detailSub }}</span>
+            <div style="display: flex; gap: 12px; flex-wrap: wrap; justify-content: center;">
+              <sc-for list="{{ filmTags }}" as="tg" hint-placeholder-count="3">
+                <x-import component-from-global-scope="AmbassadorDesignSystem_96e2d8.Tag" hint-size="auto,25px">{{ tg }}</x-import>
+              </sc-for>
+            </div>
+            <div style="width: 100%; margin-top: 8px;">
+              <x-import component-from-global-scope="AmbassadorDesignSystem_96e2d8.Button" variant="book" onClick="{{ openSheet }}" hint-size="100%,52px">立即訂位</x-import>
+            </div>
+            <sc-if value="{{ hasSynopsis }}" hint-placeholder-val="{{ true }}">
+              <p style="margin: 8px 0 0; align-self: stretch; font-size: 16px; line-height: 1.6; letter-spacing: 0.02em; color: #FFFFFF; text-wrap: pretty;">{{ filmSynopsis }}</p>
+            </sc-if>
+            <div style="align-self: stretch; display: flex; flex-direction: column; gap: 4px;">
+              <sc-for list="{{ filmCastLines }}" as="cl" hint-placeholder-count="3">
+                <span style="font-size: 14px; line-height: 1.5; letter-spacing: 0.02em; color: #8E8E93;">{{ cl }}</span>
+              </sc-for>
+            </div>
+          </div>
+        </div>
+        <x-import component-from-global-scope="AmbassadorDesignSystem_96e2d8.TabBar" active="{{ tab }}" onSelect="{{ onTab }}" hint-size="100%,96px"></x-import>
+        <sc-if value="{{ sheetOpen }}" hint-placeholder-val="{{ false }}">
+          <div style="position: absolute; inset: 0; background: rgba(0,0,0,.5); display: flex; align-items: flex-end; animation: ambFadeIn 200ms ease;" onClick="{{ closeSheet }}">
+            <div style="width: 100%; max-height: 92%; box-shadow: var(--shadow-overlay, 0 -4px 24px rgba(0,0,0,.25)); animation: ambSheetUp 240ms cubic-bezier(.2,0,0,1);" onClick="{{ stop }}">
+              <div style="width: 100%; height: 631px; max-height: 78dvh; border-radius: 10px 10px 0 0; background: var(--surface-card, #222432); padding: 32px 20px 28px; box-sizing: border-box; display: flex; flex-direction: column; gap: 20px;">
+                <div class="amb-noscroll" style="flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 20px;">
+                  <div style="flex-shrink: 0;">
+                    <x-import component-from-global-scope="AmbassadorDesignSystem_96e2d8.FieldBox" variant="select" value="{{ sheetCinemaValue }}" placeholder="選擇影城" selected="{{ sheetCinema }}" onClick="{{ pickCinema }}" hint-size="100%,48px"></x-import>
+                  </div>
+                  <sc-if value="{{ sheetCinema }}" hint-placeholder-val="{{ false }}">
+                    <div style="flex-shrink: 0; display: flex; flex-direction: column; gap: 8px;">
+                      <span style="font-size: 16px; line-height: 1.5; letter-spacing: 0.04em; color: #04B1D4;">選擇日期</span>
+                      <div class="amb-noscroll" onPointerDown="{{ dragScroll }}" onClickCapture="{{ rowClickCapture }}" style="display: flex; gap: 8px; align-items: center; overflow-x: auto; touch-action: pan-x pan-y; -webkit-overflow-scrolling: touch; cursor: grab;">
+                        <sc-for list="{{ sheetDates }}" as="d" hint-placeholder-count="5">
+                          <div style="flex-shrink: 0;">
+                            <x-import component-from-global-scope="AmbassadorDesignSystem_96e2d8.DateChip" date="{{ d.date }}" day="{{ d.day }}" selected="{{ d.sel }}" onClick="{{ d.onPick }}" hint-size="78px,78px"></x-import>
+                          </div>
+                        </sc-for>
+                      </div>
+                    </div>
+                  </sc-if>
+                  <sc-if value="{{ sheetDatePicked }}" hint-placeholder-val="{{ false }}">
+                    <div style="flex-shrink: 0; display: flex; flex-direction: column; gap: 8px;">
+                      <span style="font-size: 16px; line-height: 1.5; letter-spacing: 0.04em; color: #04B1D4;">選擇版本</span>
+                      <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                        <sc-for list="{{ sheetFormats }}" as="fmt" hint-placeholder-count="2">
+                          <x-import component-from-global-scope="AmbassadorDesignSystem_96e2d8.FormatChip" selected="{{ fmt.sel }}" onClick="{{ fmt.onPick }}" hint-size="auto,44px">{{ fmt.name }}</x-import>
+                        </sc-for>
+                      </div>
+                    </div>
+                  </sc-if>
+                  <sc-if value="{{ sheetFormatPicked }}" hint-placeholder-val="{{ false }}">
+                    <div style="flex-shrink: 0; display: flex; flex-direction: column; gap: 8px;">
+                      <span style="font-size: 16px; line-height: 1.5; letter-spacing: 0.04em; color: #04B1D4;">選擇場次</span>
+                      <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+                        <sc-for list="{{ sheetShowtimes }}" as="sh" hint-placeholder-count="6">
+                          <x-import component-from-global-scope="AmbassadorDesignSystem_96e2d8.ShowtimeChip" time="{{ sh.time }}" hall="{{ sh.hall }}" selected="{{ sh.sel }}" onClick="{{ sh.onPick }}" hint-size="91px,52px"></x-import>
+                        </sc-for>
+                      </div>
+                    </div>
+                  </sc-if>
+                </div>
+                <x-import component-from-global-scope="AmbassadorDesignSystem_96e2d8.Button" variant="{{ sheetBtnVariant }}" onClick="{{ sheetNext }}" hint-size="100%,52px">下一步</x-import>
+              </div>
+            </div>
+          </div>
+        </sc-if>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ isSeats }}" hint-placeholder-val="{{ false }}">
+      <div data-screen-label="訂票/選擇座位" style="position: absolute; inset: 0; display: flex; flex-direction: column; background: #222432; animation: ambScreenIn 240ms cubic-bezier(.2,0,0,1); isolation: isolate;">
+        <x-import component-from-global-scope="AmbassadorDesignSystem_96e2d8.AppHeader" variant="booking" title="訂票" onBack="{{ backDetail }}" onClose="{{ exit }}" hint-size="100%,96px"></x-import>
+        <div style="display: flex; flex-direction: column; gap: 24px; align-items: center; padding: 20px 20px 8px;">
+          <div style="display: flex; align-items: flex-start;">
+            <sc-for list="{{ rail0 }}" as="s" hint-placeholder-count="4">
+              <div style="display: flex; align-items: flex-start;">
+                <sc-if value="{{ s.hasSeg }}" hint-placeholder-val="{{ false }}">
+                  <div style="width: 44px; height: 2px; border-radius: 2px; background: {{ s.seg }}; margin: 4px -12px 0;"></div>
+                </sc-if>
+                <div style="display: flex; flex-direction: column; align-items: center; gap: 8px; position: relative; z-index: 1;">
+                  <div style="width: 9px; height: 9px; border-radius: 100px; background: {{ s.dot }};"></div>
+                  <span style="font-size: 14px; line-height: 1.5; letter-spacing: 0.02em; color: {{ s.labelColor }};">{{ s.label }}</span>
+                </div>
+              </div>
+            </sc-for>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 4px; align-items: center;">
+            <span style="font-family: var(--font-latin, 'Open Sans', sans-serif); font-size: 16px; line-height: 1.5; letter-spacing: 0.04em; color: #D1D1D4;">{{ filmZh }}</span>
+            <div style="display: flex; gap: 20px; align-items: center; font-size: 14px; line-height: 1.5; letter-spacing: 0.02em; color: #D1D1D4;">
+              <span style="display: flex; gap: 8px; align-items: center;"><x-import component-from-global-scope="AmbassadorDesignSystem_96e2d8.Icon" name="pin-small" size="{{ 13 }}" hint-size="13px,13px"></x-import>國賓長春影城 1廳</span>
+              <span style="display: flex; gap: 8px; align-items: center;"><svg width="13" height="13" viewBox="0 0 13 13" fill="none" style="flex-shrink: 0;"><circle cx="6.5" cy="6.5" r="6" stroke="#D1D1D4" stroke-width="1"></circle><path d="M6.5 3.5V6.8L8.5 8.2" stroke="#D1D1D4" stroke-width="1" stroke-linecap="round"></path></svg>2025/04/11 20:00</span>
+            </div>
+          </div>
+        </div>
+        <div class="amb-noscroll" style="flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 24px; align-items: center; padding: 12px 20px 20px;">
+          <div class="amb-arcglow amb-noscroll" onPointerDown="{{ seatPinchDown }}" onPointerMove="{{ seatPinchMove }}" onPointerUp="{{ seatPinchEnd }}" onPointerCancel="{{ seatPinchEnd }}" onWheel="{{ seatWheelZoom }}" style="flex-shrink: 0; max-width: 100%; overflow-x: auto; touch-action: pan-x pan-y; -webkit-overflow-scrolling: touch;">
+            <div style="zoom: {{ seatZoom }}; padding: 20px 10px 12px; box-sizing: border-box; width: max-content;">
+              <x-import component-from-global-scope="AmbassadorDesignSystem_96e2d8.SeatMap" rows="{{ 4 }}" columns="{{ 8 }}" size="lg" taken="{{ takenSeats }}" selected="{{ seats }}" onToggle="{{ toggleSeat }}" hint-size="316px,260px"></x-import>
+            </div>
+          </div>
+          <div style="flex-shrink: 0; margin-top: 36px; display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;">
+            <span style="display: flex; gap: 8px; align-items: center; font-size: 14px; color: #D1D1D4;"><span style="width: 8px; height: 8px; border-radius: 100px; background: #FFFFFF;"></span>可選座位</span>
+            <span style="display: flex; gap: 8px; align-items: center; font-size: 14px; color: #D1D1D4;"><span style="width: 8px; height: 8px; border-radius: 100px; background: #8E8E93;"></span>已被訂座位</span>
+            <span style="display: flex; gap: 8px; align-items: center; font-size: 14px; color: #D1D1D4;"><span style="width: 8px; height: 8px; border-radius: 100px; background: #04B1D4;"></span>您的座位</span>
+          </div>
+        </div>
+        <div style="border-radius: 30px 30px 0 0; background: #171626; padding: 19px 20px 28px; display: flex; flex-direction: column; gap: 8px; align-items: center;">
+          <span style="font-size: 16px; line-height: 1.5; letter-spacing: 0.04em; color: #FFFFFF;">已選擇</span>
+          <div style="display: flex; gap: 6px; flex-wrap: nowrap; justify-content: center; min-height: 24px; max-width: 100%;">
+            <sc-for list="{{ seatLabels }}" as="lbl" hint-placeholder-count="0">
+              <span style="display: inline-flex; align-items: center; height: 25px; padding: 0 10px; border-radius: 100px; box-shadow: inset 0 0 0 1px #FFFFFF; font-size: 14px; line-height: 1.2; letter-spacing: 0.02em; color: #FFFFFF; white-space: nowrap; flex-shrink: 0;">{{ lbl }}</span>
+            </sc-for>
+          </div>
+          <span style="font-size: 16px; line-height: 1.5; letter-spacing: 0.04em; color: #FFFFFF; margin-bottom: 8px;">總共 <span style="color: #04B1D4;">{{ seatCount }}個</span> 座位</span>
+          <x-import component-from-global-scope="AmbassadorDesignSystem_96e2d8.Button" variant="{{ seatsBtnVariant }}" onClick="{{ seatsNext }}" hint-size="100%,52px">下一步</x-import>
+        </div>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ isTypes }}" hint-placeholder-val="{{ false }}">
+      <div data-screen-label="訂票/選擇票種" style="position: absolute; inset: 0; display: flex; flex-direction: column; background: #222432; animation: ambScreenIn 240ms cubic-bezier(.2,0,0,1); isolation: isolate;">
+        <x-import component-from-global-scope="AmbassadorDesignSystem_96e2d8.AppHeader" variant="booking" title="訂票" onBack="{{ backSeats }}" onClose="{{ exit }}" hint-size="100%,96px"></x-import>
+        <div style="display: flex; flex-direction: column; gap: 24px; align-items: center; padding: 20px 20px 8px;">
+          <div style="display: flex; align-items: flex-start;">
+            <sc-for list="{{ rail1 }}" as="s" hint-placeholder-count="4">
+              <div style="display: flex; align-items: flex-start;">
+                <sc-if value="{{ s.hasSeg }}" hint-placeholder-val="{{ false }}">
+                  <div style="width: 44px; height: 2px; border-radius: 2px; background: {{ s.seg }}; margin: 4px -12px 0;"></div>
+                </sc-if>
+                <div style="display: flex; flex-direction: column; align-items: center; gap: 8px; position: relative; z-index: 1;">
+                  <div style="width: 9px; height: 9px; border-radius: 100px; background: {{ s.dot }};"></div>
+                  <span style="font-size: 14px; line-height: 1.5; letter-spacing: 0.02em; color: {{ s.labelColor }};">{{ s.label }}</span>
+                </div>
+              </div>
+            </sc-for>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 4px; align-items: center;">
+            <span style="font-family: var(--font-latin, 'Open Sans', sans-serif); font-size: 16px; line-height: 1.5; letter-spacing: 0.04em; color: #D1D1D4;">{{ filmZh }}</span>
+            <div style="display: flex; gap: 20px; align-items: center; font-size: 14px; line-height: 1.5; letter-spacing: 0.02em; color: #D1D1D4;">
+              <span style="display: flex; gap: 8px; align-items: center;"><x-import component-from-global-scope="AmbassadorDesignSystem_96e2d8.Icon" name="pin-small" size="{{ 13 }}" hint-size="13px,13px"></x-import>國賓長春影城 1廳</span>
+              <span style="display: flex; gap: 8px; align-items: center;"><svg width="13" height="13" viewBox="0 0 13 13" fill="none" style="flex-shrink: 0;"><circle cx="6.5" cy="6.5" r="6" stroke="#D1D1D4" stroke-width="1"></circle><path d="M6.5 3.5V6.8L8.5 8.2" stroke="#D1D1D4" stroke-width="1" stroke-linecap="round"></path></svg>2025/04/11 20:00</span>
+            </div>
+          </div>
+        </div>
+        <div class="amb-noscroll" style="flex: 1; min-height: 0; overflow-y: auto; overflow-x: hidden; display: flex; flex-direction: column; gap: 12px; padding: 12px 20px 20px;">
+          <sc-for list="{{ ticketTypes }}" as="t" hint-placeholder-count="6">
+            <div style="flex-shrink: 0; --brand: #FFFFFF;">
+              <x-import component-from-global-scope="AmbassadorDesignSystem_96e2d8.TicketTypeRow" name="{{ t.name }}" price="{{ t.price }}" count="{{ t.count }}" onIncrement="{{ t.onInc }}" onDecrement="{{ t.onDec }}" hint-size="100%,52px"></x-import>
+            </div>
+          </sc-for>
+        </div>
+        <div style="padding: 4px 20px 28px; display: flex; flex-direction: column; gap: 12px; align-items: center;">
+          <span style="font-size: 16px; line-height: 1.5; letter-spacing: 0.04em; color: #FFFFFF; text-align: center;">剩下&nbsp;&nbsp;<span style="color: #04B1D4;">{{ remaining }}張</span>&nbsp;&nbsp;座位票種尚未選擇</span>
+          <x-import component-from-global-scope="AmbassadorDesignSystem_96e2d8.Button" variant="{{ typesBtnVariant }}" onClick="{{ typesNext }}" hint-size="100%,52px">下一步</x-import>
+        </div>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ isMeals }}" hint-placeholder-val="{{ false }}">
+      <div data-screen-label="訂票/選擇餐點" style="position: absolute; inset: 0; display: flex; flex-direction: column; background: #222432; animation: ambScreenIn 240ms cubic-bezier(.2,0,0,1); isolation: isolate;">
+        <x-import component-from-global-scope="AmbassadorDesignSystem_96e2d8.AppHeader" variant="booking" title="訂票" onBack="{{ backTypes }}" onClose="{{ exit }}" hint-size="100%,96px"></x-import>
+        <div style="display: flex; justify-content: center; padding: 20px 20px 8px;">
+          <div style="display: flex; align-items: flex-start;">
+            <sc-for list="{{ rail2 }}" as="s" hint-placeholder-count="4">
+              <div style="display: flex; align-items: flex-start;">
+                <sc-if value="{{ s.hasSeg }}" hint-placeholder-val="{{ false }}">
+                  <div style="width: 44px; height: 2px; border-radius: 2px; background: {{ s.seg }}; margin: 4px -12px 0;"></div>
+                </sc-if>
+                <div style="display: flex; flex-direction: column; align-items: center; gap: 8px; position: relative; z-index: 1;">
+                  <div style="width: 9px; height: 9px; border-radius: 100px; background: {{ s.dot }};"></div>
+                  <span style="font-size: 14px; line-height: 1.5; letter-spacing: 0.02em; color: {{ s.labelColor }};">{{ s.label }}</span>
+                </div>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+        <div class="amb-noscroll" style="flex: 1; min-height: 0; overflow-y: auto; overflow-x: hidden; display: flex; flex-direction: column; gap: 24px; padding: 16px 20px 20px;">
+          <x-import component-from-global-scope="AmbassadorDesignSystem_96e2d8.InvoiceOptions" options="{{ mealTabs }}" value="{{ mealTab }}" onChange="{{ setMealTab }}" fill="{{ true }}" hint-size="100%,40px"></x-import>
+          <sc-if value="{{ mealTabHasItems }}" hint-placeholder-val="{{ true }}">
+            <div style="display: flex; flex-direction: column; gap: 12px;">
+              <sc-for list="{{ mealItems }}" as="m" hint-placeholder-count="3">
+                <div style="--brand: #FFFFFF;">
+                  <x-import component-from-global-scope="AmbassadorDesignSystem_96e2d8.TicketTypeRow" name="{{ m.name }}" price="{{ m.price }}" count="{{ m.count }}" onIncrement="{{ m.onInc }}" onDecrement="{{ m.onDec }}" hint-size="100%,52px"></x-import>
+                </div>
+              </sc-for>
+            </div>
+          </sc-if>
+          <sc-if value="{{ mealTabEmpty }}" hint-placeholder-val="{{ false }}">
+            <span style="font-size: 14px; line-height: 1.6; color: #8E8E93; text-align: center; padding-top: 24px;">此分類尚未提供品項</span>
+          </sc-if>
+        </div>
+        <div style="border-radius: 30px 30px 0 0; background: #171626; padding: 32px 20px 28px;">
+          <x-import component-from-global-scope="AmbassadorDesignSystem_96e2d8.Button" variant="next" onClick="{{ mealsNext }}" hint-size="100%,52px">下一步</x-import>
+        </div>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ isSummary }}" hint-placeholder-val="{{ false }}">
+      <div data-screen-label="訂票/明細" style="position: absolute; inset: 0; display: flex; flex-direction: column; background: #222432; animation: ambScreenIn 240ms cubic-bezier(.2,0,0,1); isolation: isolate;">
+        <x-import component-from-global-scope="AmbassadorDesignSystem_96e2d8.AppHeader" variant="booking" title="訂票" onBack="{{ backMeals }}" onClose="{{ exit }}" hint-size="100%,96px"></x-import>
+        <div style="display: flex; justify-content: center; padding: 20px 20px 8px;">
+          <div style="display: flex; align-items: flex-start;">
+            <sc-for list="{{ rail3 }}" as="s" hint-placeholder-count="4">
+              <div style="display: flex; align-items: flex-start;">
+                <sc-if value="{{ s.hasSeg }}" hint-placeholder-val="{{ false }}">
+                  <div style="width: 44px; height: 2px; border-radius: 2px; background: {{ s.seg }}; margin: 4px -12px 0;"></div>
+                </sc-if>
+                <div style="display: flex; flex-direction: column; align-items: center; gap: 8px; position: relative; z-index: 1;">
+                  <div style="width: 9px; height: 9px; border-radius: 100px; background: {{ s.dot }};"></div>
+                  <span style="font-size: 14px; line-height: 1.5; letter-spacing: 0.02em; color: {{ s.labelColor }};">{{ s.label }}</span>
+                </div>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+        <div class="amb-noscroll" style="flex: 1; min-height: 0; overflow-y: auto; overflow-x: hidden; display: flex; flex-direction: column; gap: 24px; align-items: center; padding: 16px 20px 24px;">
+          <div style="width: 100%; display: flex; justify-content: center;">
+            <x-import component-from-global-scope="AmbassadorDesignSystem_96e2d8.TicketStub" title="{{ filmZh }}" subtitle="{{ filmEn }}" poster="{{ filmPoster }}" venue="台北國賓長春影城 1廳" datetime="2025/04/11 20:00(五)" seats="{{ seatLabels }}" hint-size="312px,504px"></x-import>
+          </div>
+          <div style="width: 100%; max-width: 312px; display: flex; flex-direction: column; gap: 20px;">
+            <div style="display: flex; flex-direction: column; gap: 12px;">
+              <sc-for list="{{ lineItems }}" as="li" hint-placeholder-count="2">
+                <div style="display: flex; justify-content: space-between; align-items: center; font-size: 16px; line-height: 1.5; letter-spacing: 0.04em; color: #FFFFFF;">
+                  <span style="flex: 1;">{{ li.name }}</span>
+                  <span style="width: 60px; text-align: center;">{{ li.qty }}</span>
+                  <span style="width: 80px; text-align: right;">{{ li.amt }}</span>
+                </div>
+              </sc-for>
+              <div style="display: flex; justify-content: space-between; align-items: center; font-size: 16px; line-height: 1.5; letter-spacing: 0.04em; color: #FFFFFF;">
+                <span>含手續費</span>
+                <span>{{ feeText }}</span>
+              </div>
+            </div>
+            <div style="height: 0; border-top: 1px dashed #D1D1D4;"></div>
+            <div style="display: flex; justify-content: flex-end; align-items: baseline; gap: 20px;">
+              <span style="font-size: 16px; line-height: 1.5; letter-spacing: 0.04em; color: #FFFFFF;">總計</span>
+              <span style="font-weight: 700; font-size: 24px; line-height: 1; color: #FFFFFF;">{{ totalText }}</span>
+            </div>
+          </div>
+        </div>
+        <div style="padding: 8px 20px 28px; display: flex; flex-direction: column; gap: 8px;">
+          <x-import component-from-global-scope="AmbassadorDesignSystem_96e2d8.Button" variant="credit" onClick="{{ goPayment }}" hint-size="100%,52px">信用卡付款</x-import>
+          <x-import component-from-global-scope="AmbassadorDesignSystem_96e2d8.Button" variant="credit" onClick="{{ payStored }}" hint-size="100%,52px">儲值金付款</x-import>
+        </div>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ isPayment }}" hint-placeholder-val="{{ false }}">
+      <div data-screen-label="訂票/付款" style="position: absolute; inset: 0; background: rgba(0,0,0,.5); display: flex; align-items: flex-end; animation: ambFadeIn 200ms ease; z-index: 2;">
+        <div style="width: 100%; height: 92%; display: flex; flex-direction: column; border-radius: 10px 10px 0 0; background: #171626; box-shadow: var(--shadow-overlay, 0 -4px 24px rgba(0,0,0,.25)); animation: ambSheetUp 240ms cubic-bezier(.2,0,0,1); overflow: hidden;">
+        <div style="display: flex; justify-content: flex-end; padding: 16px 20px 0;">
+          <button type="button" onClick="{{ backSummary }}" aria-label="關閉" style="width: 44px; height: 44px; border: 0; background: transparent; cursor: pointer; display: flex; align-items: center; justify-content: center; padding: 0;">
+            <svg width="22" height="22" viewBox="0 0 22 22" fill="none"><path d="M1 1L21 21M21 1L1 21" stroke="#FFFFFF" stroke-width="1.5" stroke-linecap="round"></path></svg>
+          </button>
+        </div>
+        <div class="amb-noscroll" style="flex: 1; min-height: 0; overflow-y: auto; overflow-x: hidden; display: flex; flex-direction: column; gap: 36px; padding: 24px 20px;">
+          <div style="display: flex; flex-direction: column; gap: 20px;">
+            <span style="font-size: 16px; line-height: 1.5; letter-spacing: 0.04em; color: #04B1D4;">電子發票開立方式</span>
+            <x-import component-from-global-scope="AmbassadorDesignSystem_96e2d8.InvoiceOptions" value="{{ invoice }}" onChange="{{ setInvoice }}" fill="{{ true }}" hint-size="100%,40px"></x-import>
+            <sc-if value="{{ isCarrier }}" hint-placeholder-val="{{ false }}">
+              <input value="{{ carrier }}" onChange="{{ setCarrier }}" placeholder="請輸入手機條碼或自然人憑證" style="width: 100%; box-sizing: border-box; height: 48px; padding: 0 16px; border: 0; border-radius: 5px; background: transparent; box-shadow: inset 0 0 0 1px #8E8E93; color: #FFFFFF; font-family: var(--font-tc, 'Noto Sans TC', sans-serif); font-size: 16px; outline: none;" style-focus="box-shadow: inset 0 0 0 2px #04B1D4;">
+            </sc-if>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 20px;">
+            <span style="font-size: 16px; line-height: 1.5; letter-spacing: 0.04em; color: #04B1D4;">信用卡資訊</span>
+            <div style="display: flex; flex-direction: column; gap: 8px;">
+              <span style="font-size: 14px; line-height: 1.5; letter-spacing: 0.02em; color: #D1D1D4;">信用卡卡號</span>
+              <input value="{{ cardNo }}" onChange="{{ setCardNo }}" placeholder="請輸入信用卡卡號" inputMode="numeric" autoComplete="cc-number" style="width: 100%; box-sizing: border-box; height: 48px; padding: 0 16px; border: 0; border-radius: 5px; background: transparent; box-shadow: inset 0 0 0 1px #8E8E93; color: #FFFFFF; font-family: var(--font-num, Roboto, sans-serif); font-size: 16px; letter-spacing: 0.04em; outline: none;" style-focus="box-shadow: inset 0 0 0 2px #04B1D4;">
+            </div>
+            <div style="display: flex; gap: 24px;">
+              <div style="flex: 1.4; min-width: 0; display: flex; flex-direction: column; gap: 8px;">
+                <span style="font-size: 14px; line-height: 1.5; letter-spacing: 0.02em; color: #D1D1D4;">卡片到期日</span>
+                <input value="{{ expiry }}" onChange="{{ setExpiry }}" placeholder="MM/YY" inputMode="numeric" style="width: 100%; box-sizing: border-box; height: 48px; padding: 0 16px; border: 0; border-radius: 5px; background: transparent; box-shadow: inset 0 0 0 1px #8E8E93; color: #FFFFFF; font-family: var(--font-num, Roboto, sans-serif); font-size: 16px; outline: none;" style-focus="box-shadow: inset 0 0 0 2px #04B1D4;">
+              </div>
+              <div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 8px;">
+                <span style="font-size: 14px; line-height: 1.5; letter-spacing: 0.02em; color: #D1D1D4;">卡片安全碼</span>
+                <div style="position: relative;">
+                  <input value="{{ cvv }}" onChange="{{ setCvv }}" placeholder="CVV" type="{{ cvvType }}" inputMode="numeric" style="width: 100%; box-sizing: border-box; height: 48px; padding: 0 44px 0 16px; border: 0; border-radius: 5px; background: transparent; box-shadow: inset 0 0 0 1px #8E8E93; color: #FFFFFF; font-family: var(--font-num, Roboto, sans-serif); font-size: 16px; outline: none;" style-focus="box-shadow: inset 0 0 0 2px #04B1D4;">
+                  <button type="button" onClick="{{ toggleCvv }}" aria-label="顯示或隱藏 CVV" style="position: absolute; right: 6px; top: 8px; width: 32px; height: 32px; border: 0; background: transparent; cursor: pointer; display: flex; align-items: center; justify-content: center; padding: 0; color: #8E8E93;">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M2 12C3.8 7.6 7.6 5 12 5C16.4 5 20.2 7.6 22 12C20.2 16.4 16.4 19 12 19C7.6 19 3.8 16.4 2 12Z" stroke="currentColor" stroke-width="1.5"></path><circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="1.5"></circle><path d="M4 20L20 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path></svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 4px;">
+            <span style="font-size: 16px; line-height: 1.5; letter-spacing: 0.04em; color: #D1D1D4;">付款金額</span>
+            <span style="font-family: var(--font-num, Roboto, sans-serif); font-weight: 700; font-size: 32px; line-height: 1.2; color: #04B1D4;">{{ totalText }}</span>
+          </div>
+        </div>
+        <div style="padding: 8px 20px 28px; display: flex; flex-direction: column; gap: 8px;">
+          <x-import component-from-global-scope="AmbassadorDesignSystem_96e2d8.Button" variant="{{ payBtnVariant }}" onClick="{{ payNow }}" hint-size="100%,52px">立即付款</x-import>
+          <x-import component-from-global-scope="AmbassadorDesignSystem_96e2d8.Button" variant="cancel" onClick="{{ backSummary }}" hint-size="100%,52px">取消付款</x-import>
+        </div>
+        </div>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ isTicket }}" hint-placeholder-val="{{ false }}">
+      <div data-screen-label="訂票/電子票券" style="position: absolute; inset: 0; display: flex; flex-direction: column; background: #222432; animation: ambScreenIn 240ms cubic-bezier(.2,0,0,1);">
+        <x-import component-from-global-scope="AmbassadorDesignSystem_96e2d8.AppHeader" variant="booking" title="訂票" onClose="{{ exit }}" hint-size="100%,96px"></x-import>
+        <span style="font-weight: 700; font-size: 24px; line-height: 1; text-align: center; color: #04B1D4; padding: 8px 0 4px;">付款成功</span>
+        <span style="font-family: var(--font-latin, 'Open Sans', sans-serif); font-size: 16px; line-height: 1.5; letter-spacing: 0.04em; text-align: center; color: #FFFFFF; padding-bottom: 8px;">{{ detailTitle }}</span>
+        <div style="flex: 1; min-height: 0; overflow: hidden; display: flex; justify-content: center; padding: 8px 20px;">
+          <div style="width: 100%; max-width: 320px; height: max-content; position: relative; border-radius: 10px; overflow: hidden; background: #171626;">
+            <div role="img" aria-label="電影海報" style="width: 100%; height: 300px; background-size: cover; background-position: center top; background-image: {{ filmPosterCss }};"></div>
+            <div style="position: relative; padding: 16px 20px 16px; display: flex; flex-direction: column; gap: 6px; align-items: center;">
+              <span style="position: absolute; left: -25px; top: -25px; width: 50px; height: 50px; border-radius: 50%; background: #222432;"></span>
+              <span style="position: absolute; right: -25px; top: -25px; width: 50px; height: 50px; border-radius: 50%; background: #222432;"></span>
+              <div style="position: absolute; left: 36px; right: 36px; top: 0; border-top: 2px dashed #515155;"></div>
+              <span style="display: flex; gap: 8px; align-items: center; font-size: 14px; line-height: 1.5; letter-spacing: 0.02em; color: #D1D1D4;"><x-import component-from-global-scope="AmbassadorDesignSystem_96e2d8.Icon" name="pin-small" size="{{ 13 }}" hint-size="13px,13px"></x-import>國賓長春影城 1廳</span>
+              <span style="display: flex; gap: 8px; align-items: center; font-size: 14px; line-height: 1.5; letter-spacing: 0.02em; color: #D1D1D4;"><svg width="13" height="13" viewBox="0 0 13 13" fill="none" style="flex-shrink: 0;"><circle cx="6.5" cy="6.5" r="6" stroke="#D1D1D4" stroke-width="1"></circle><path d="M6.5 3.5V6.8L8.5 8.2" stroke="#D1D1D4" stroke-width="1" stroke-linecap="round"></path></svg>2025/04/11 20:00</span>
+              <div style="display: flex; gap: 8px; flex-wrap: nowrap; justify-content: center;">
+                <sc-for list="{{ ticketSeats }}" as="lbl" hint-placeholder-count="2">
+                  <span style="display: inline-flex; align-items: center; height: 25px; padding: 0 12px; border-radius: 100px; box-shadow: inset 0 0 0 1px #D1D1D4; font-size: 14px; line-height: 1.2; letter-spacing: 0.02em; color: #D1D1D4; white-space: nowrap;">{{ lbl }}</span>
+                </sc-for>
+              </div>
+              <div style="align-self: stretch; margin-top: 6px; background: #FFFFFF; display: flex; flex-direction: column; align-items: center; gap: 4px;">
+                <div role="img" aria-label="票券條碼" style="width: 280px; max-width: 100%; height: 64px; background-image: url('uploads/條碼.png'); background-size: 133% auto; background-position: 52% 33%; background-repeat: no-repeat;"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div style="padding: 8px 20px 28px;">
+          <x-import component-from-global-scope="AmbassadorDesignSystem_96e2d8.Button" variant="next" onClick="{{ confirmTicket }}" hint-size="100%,52px">確認</x-import>
+        </div>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ isMyTickets }}" hint-placeholder-val="{{ false }}">
+      <div data-screen-label="我的票券" style="position: absolute; inset: 0; display: flex; flex-direction: column; background: #171626; animation: ambScreenIn 240ms cubic-bezier(.2,0,0,1);">
+        <x-import component-from-global-scope="AmbassadorDesignSystem_96e2d8.AppHeader" variant="booking" title="我的票券" hint-size="100%,96px"></x-import>
+        <div class="amb-noscroll" style="flex: 1; min-height: 0; overflow-y: auto; overflow-x: hidden; display: flex; flex-direction: column; gap: 20px; align-items: center; padding: 16px 20px 24px;">
+          <div style="display: flex; gap: 12px;">
+            <div onClick="{{ viewStub }}" style="cursor: pointer;">
+              <x-import component-from-global-scope="AmbassadorDesignSystem_96e2d8.Tag" tone="{{ stubTone }}" hint-size="auto,25px">票根</x-import>
+            </div>
+            <div onClick="{{ viewTicket }}" style="cursor: pointer;">
+              <x-import component-from-global-scope="AmbassadorDesignSystem_96e2d8.Tag" tone="{{ ticketTone }}" hint-size="auto,25px">電影票</x-import>
+            </div>
+          </div>
+          <sc-if value="{{ isStubView }}" hint-placeholder-val="{{ true }}">
+            <x-import component-from-global-scope="AmbassadorDesignSystem_96e2d8.TicketStub" title="{{ filmZh }}" subtitle="{{ filmEn }}" poster="{{ filmPoster }}" venue="台北國賓長春影城 1廳" datetime="2025/04/11 20:00(五)" seats="{{ ticketSeats }}" hint-size="312px,504px"></x-import>
+          </sc-if>
+          <sc-if value="{{ isTicketView }}" hint-placeholder-val="{{ false }}">
+            <x-import component-from-global-scope="AmbassadorDesignSystem_96e2d8.MovieTicket" title="{{ filmZh }}" poster="{{ filmPoster }}" venue="國賓長春影城 1廳" datetime="2025/04/11 20:00" seats="{{ ticketSeats }}" notchColor="#171626" hint-size="300px,584px"></x-import>
+          </sc-if>
+        </div>
+        <x-import component-from-global-scope="AmbassadorDesignSystem_96e2d8.TabBar" active="{{ tab }}" onSelect="{{ onTab }}" hint-size="100%,96px"></x-import>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ isMember }}" hint-placeholder-val="{{ false }}">
+      <div data-screen-label="會員設定" style="position: absolute; inset: 0; display: flex; flex-direction: column; background: #171626; animation: ambScreenIn 240ms cubic-bezier(.2,0,0,1);">
+        <x-import component-from-global-scope="AmbassadorDesignSystem_96e2d8.AppHeader" variant="booking" title="會員設定" hint-size="100%,96px"></x-import>
+        <div style="flex: 1; min-height: 0; overflow-y: auto; padding: 24px 20px;">
+          <span style="font-size: 14px; line-height: 1.6; color: #8E8E93;">此畫面未在來源檔案中設計，故留白。</span>
+        </div>
+        <x-import component-from-global-scope="AmbassadorDesignSystem_96e2d8.TabBar" active="{{ tab }}" onSelect="{{ onTab }}" hint-size="100%,96px"></x-import>
+      </div>
+    </sc-if>
+
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{
+  &quot;maxSeats&quot;: {&quot;editor&quot;: &quot;int&quot;, &quot;default&quot;: 4, &quot;min&quot;: 1, &quot;max&quot;: 8, &quot;tsType&quot;: &quot;number&quot;, &quot;section&quot;: &quot;訂票規則&quot;},
+  &quot;handlingFee&quot;: {&quot;editor&quot;: &quot;int&quot;, &quot;default&quot;: 20, &quot;min&quot;: 0, &quot;max&quot;: 100, &quot;unit&quot;: &quot;元&quot;, &quot;tsType&quot;: &quot;number&quot;, &quot;section&quot;: &quot;訂票規則&quot;},
+  &quot;takenSeats&quot;: {&quot;editor&quot;: &quot;text&quot;, &quot;default&quot;: &quot;1-3,1-4,3-7&quot;, &quot;tsType&quot;: &quot;string&quot;, &quot;section&quot;: &quot;訂票規則&quot;}
+}">
+class Component extends DCLogic {
+  state = {
+    screen: 'home', tab: 'home', section: 0, sheetOpen: false,
+    sheetCinema: false, date: null, format: null, showtime: null,
+    seats: [], counts: {}, meals: {}, mealTab: '爆米花',
+    invoice: '捐贈', carrier: '', cardNo: '', expiry: '', cvv: '', showCvv: false,
+    ticketView: 'stub', bookedSeats: [], filmIdx: [0, 0], seatZoom: 0.88,
+  };
+  FILMS_NOW = [
+    { zh: 'QUEER', en: 'QUEER', dTitle: 'Queer', dSub: 'Queer', poster: 'uploads/queer.jpg',
+      tags: ['2 時 16 分', '限制級(R)', '文藝愛情'],
+      synopsis: '1950年代的墨西哥，年近50歲的美國移民威廉李居住在當地的美國小社區當中，日復一日地在孤獨的陰影中度過。某天，他邂逅了年輕俊美、剛到墨西哥的尤金阿勒頓。隨著兩人的關係逐漸發展，威廉的內心世界被深深觸動，並在孤獨與渴望的交織之下，讓他開始面對一段無法預測的愛情旅程。',
+      castLines: ['主要演員：德魯史塔基, 丹尼爾克雷格', '影片類型：文藝愛情', '上映日期：2025/03/21'] },
+    { zh: '白雪公主', en: "Disney's Snow White", poster: 'uploads/白雪公主.jpg', tags: ['1 時 49 分', '普遍級(G)', '奇幻歌舞'],
+      synopsis: '迪士尼經典動畫真人版。心地善良的白雪公主遭嫉妒她美貌的皇后陷害，逃入森林之中，與七個小矮人相遇。在魔鏡、毒蘋果與真愛之吻的經典元素之外，這一次白雪公主將踏上尋找自我、奪回王國的全新旅程。',
+      castLines: ['主要演員：瑞秋齊格勒, 蓋兒加朵', '影片類型：奇幻歌舞', '上映日期：2025/03/20'] },
+    { zh: '當個創世神', en: 'A Minecraft Movie', poster: 'uploads/當個創世神.jpg', tags: ['1 時 41 分', '普遍級(G)', '冒險喜劇'],
+      synopsis: '四個格格不入的普通人意外被拉進神祕的方塊世界「主世界」，這裡的一切都由想像力打造。想要回家，他們必須跟著傳奇工匠「蒸氣」學會創造之道，在夜行怪物的環伺下展開一場前所未有的方塊大冒險。',
+      castLines: ['主要演員：傑森摩莫亞, 傑克布萊克', '影片類型：冒險喜劇', '上映日期：2025/04/02'] },
+    { zh: '重裝制裁', en: 'A Working Man', poster: 'uploads/種裝制裁.jpg', tags: ['1 時 56 分', '限制級(R)', '動作犯罪'],
+      synopsis: '退役特種部隊軍人萊文凱德隱姓埋名，在工地過著平凡的建築工人生活。當雇主的女兒遭人口販運集團擄走，他不得不重拾昔日的致命技能，一路撕開這座城市底層的黑暗網絡，以自己的方式討回公道。',
+      castLines: ['主要演員：傑森史塔森', '影片類型：動作犯罪', '上映日期：2025/03/28'] },
+    { zh: '罪人們', en: 'SINNERS', poster: 'uploads/下載.jfif', tags: ['2 時 18 分', '限制級(R)', '恐怖驚悚'],
+      synopsis: '1930年代美國南方，一對雙胞胎兄弟為了擺脫過去回到家鄉，開設屬於自己的酒館。沒想到開幕之夜，音樂召喚來的不只是鄉親，還有潛伏在黑夜中更古老的邪惡。一場血與藍調交織的長夜就此展開。',
+      castLines: ['主要演員：麥可B喬丹', '影片類型：恐怖驚悚', '上映日期：2025/04/18'] },
+  ];
+  FILMS_60 = [
+    { zh: '心靈捕手', en: 'Good Will Hunting', poster: 'uploads/心靈捕手.jpg', tags: ['2 時 6 分', '輔導級(PG)', '勵志劇情'],
+      synopsis: '在麻省理工學院擔任清潔工的威爾擁有過人的數學天賦，卻因童年創傷而封閉自我、憤世嫉俗。在心理學教授尚恩的耐心引導下，這個叛逆的天才少年逐漸卸下心防，學會面對過去，也學會去愛。',
+      castLines: ['主要演員：麥特戴蒙, 羅賓威廉斯', '影片類型：勵志劇情', '上映日期：1997/12/05'] },
+    { zh: '計程車司機', en: 'Taxi Driver', poster: 'uploads/計程車司機.jpg', tags: ['1 時 54 分', '限制級(R)', '犯罪驚悚'],
+      synopsis: '越戰退伍軍人崔維斯在紐約深夜開著計程車，看盡城市的墮落與孤獨。失眠與疏離一點一點吞噬他的心智，當他決定「清洗」這座骯髒的城市，一場無可挽回的暴力就此醞釀。馬丁史柯西斯影史經典。',
+      castLines: ['主要演員：勞勃狄尼洛, 茱蒂福斯特', '影片類型：犯罪驚悚', '上映日期：1976/02/08'] },
+    { zh: 'QUEER', en: 'QUEER', poster: 'uploads/queer.jpg' },
+    { zh: '白雪公主', en: "Disney's Snow White", poster: 'uploads/白雪公主.jpg' },
+    { zh: '當個創世神', en: 'A Minecraft Movie', poster: 'uploads/當個創世神.jpg' },
+    { zh: '重裝制裁', en: 'A Working Man', poster: 'uploads/種裝制裁.jpg' },
+    { zh: '罪人們', en: 'SINNERS', poster: 'uploads/下載.jfif' },
+  ];
+  TICKETS = [
+    { id: 'cathay', name: '國泰世華優惠', price: 300 },
+    { id: 'full', name: '全票', price: 360 },
+    { id: 'conc', name: '優待票', price: 330 },
+    { id: 'senior', name: '敬老票', price: 150 },
+    { id: 'promo', name: '特價優惠', price: 150 },
+    { id: 'group', name: '團體票', price: 0 },
+  ];
+  MEALS = [
+    { id: 'pop-l', name: '爆米花(大)', price: 360 },
+    { id: 'pop-m', name: '爆米花(中)', price: 330 },
+    { id: 'pop-s', name: '爆米花(小)', price: 300 },
+  ];
+  reset(extra) {
+    this.setState({
+      screen: 'home', tab: 'home', sheetOpen: false, payOpen: false,
+      sheetCinema: false, date: null, format: null, showtime: null,
+      seats: [], counts: {}, meals: {},
+      invoice: '捐贈', carrier: '', cardNo: '', expiry: '', cvv: '', showCvv: false,
+      ...extra,
+    });
+  }
+  renderVals() {
+    const st = this.state;
+    const S = (p) => this.setState(p);
+    const maxSeats = this.props.maxSeats ?? 4;
+    const fee = this.props.handlingFee ?? 20;
+    const takenSeats = String(this.props.takenSeats ?? '1-3,1-4,3-7').split(',').map(s => s.trim()).filter(Boolean);
+    const picked = this.TICKETS.reduce((n, t) => n + (st.counts[t.id] || 0), 0);
+    const remaining = Math.max(0, st.seats.length - picked);
+    const ticketTotal = this.TICKETS.reduce((n, t) => n + (st.counts[t.id] || 0) * t.price, 0);
+    const mealTotal = this.MEALS.reduce((n, m) => n + (st.meals[m.id] || 0) * m.price, 0);
+    const total = ticketTotal + mealTotal + fee;
+    const seatLabels = st.seats.map(id => { const [r, c] = id.split('-'); return r + ' 排 ' + c + ' 號'; });
+    const ticketTypes = this.TICKETS.map(t => ({
+      name: t.name, price: t.price, count: st.counts[t.id] || 0,
+      onInc: () => { if (picked < st.seats.length) S(s => ({ counts: { ...s.counts, [t.id]: (s.counts[t.id] || 0) + 1 } })); },
+      onDec: () => S(s => ({ counts: { ...s.counts, [t.id]: Math.max(0, (s.counts[t.id] || 0) - 1) } })),
+    }));
+    const mealItems = this.MEALS.map(m => ({
+      name: m.name, price: m.price, count: st.meals[m.id] || 0,
+      onInc: () => S(s => ({ meals: { ...s.meals, [m.id]: (s.meals[m.id] || 0) + 1 } })),
+      onDec: () => S(s => ({ meals: { ...s.meals, [m.id]: Math.max(0, (s.meals[m.id] || 0) - 1) } })),
+    }));
+    const lineItems = [
+      ...this.TICKETS.filter(t => (st.counts[t.id] || 0) > 0).map(t => ({ name: t.name, qty: st.counts[t.id] + '張', amt: (st.counts[t.id] * t.price) + '元' })),
+      ...this.MEALS.filter(m => (st.meals[m.id] || 0) > 0).map(m => ({ name: m.name, qty: st.meals[m.id] + '份', amt: (st.meals[m.id] * m.price) + '元' })),
+    ];
+    const cardDigits = st.cardNo.replace(/\D/g, '');
+    const cardValid = cardDigits.length === 16 && /^\d{2}\/\d{2}$/.test(st.expiry) && /^\d{3}$/.test(st.cvv);
+    const film = (st.filmIdx[0] === 0 ? this.FILMS_NOW : this.FILMS_60)[st.filmIdx[1]] || this.FILMS_NOW[0];
+    const railFor = (cur) => ['座位', '票種', '餐點', '明細'].map((label, i) => ({
+      label, hasSeg: i > 0,
+      dot: i <= cur ? '#04B1D4' : '#8E8E93',
+      seg: i <= cur ? '#04B1D4' : '#8E8E93',
+      labelColor: i <= cur ? '#04B1D4' : '#8E8E93',
+    }));
+    return {
+      // screen flags
+      isHome: st.screen === 'home', isDetail: st.screen === 'detail', isSeats: st.screen === 'seats',
+      isTypes: st.screen === 'types', isMeals: st.screen === 'meals', isSummary: st.screen === 'summary',
+      isPayment: st.screen === 'summary' && !!st.payOpen, isTicket: st.screen === 'ticket',
+      isMyTickets: st.screen === 'mytickets', isMember: st.screen === 'member',
+      // home
+      tab: st.tab, section: st.section,
+      setSection: (i) => S({ section: i }),
+      onTab: (t) => { if (t !== 'home') return; S({ tab: 'home', screen: 'home' }); },
+      films: this.FILMS_NOW.map((f, i) => ({ ...f, onOpen: () => S({ screen: 'detail', filmIdx: [0, i] }) })),
+      films60: this.FILMS_60.map((f, i) => ({ ...f, onOpen: () => S({ screen: 'detail', filmIdx: [1, i] }) })),
+      filmZh: film.zh, filmEn: film.en, filmPoster: film.poster,
+      filmPosterCss: "url('" + film.poster + "')",
+      hasSynopsis: !!film.synopsis, filmSynopsis: film.synopsis,
+      detailTitle: film.dTitle || film.zh, detailSub: film.dSub || film.en,
+      filmCastLines: film.castLines || [],
+      filmTags: film.tags || [],
+      // detail + sheet
+      backHome: () => S({ screen: 'home' }),
+      dragScroll: (e) => {
+        if (e.pointerType !== 'mouse') return;
+        const el = e.currentTarget;
+        const startX = e.clientX, startLeft = el.scrollLeft;
+        let moved = false;
+        const onMove = (ev) => {
+          const dx = ev.clientX - startX;
+          if (Math.abs(dx) > 5) moved = true;
+          el.scrollLeft = startLeft - dx;
+        };
+        const onUp = () => {
+          window.removeEventListener('pointermove', onMove);
+          window.removeEventListener('pointerup', onUp);
+          if (moved) { el.dataset.dragged = '1'; setTimeout(() => { delete el.dataset.dragged; }, 0); }
+        };
+        window.addEventListener('pointermove', onMove);
+        window.addEventListener('pointerup', onUp);
+      },
+      rowClickCapture: (e) => {
+        if (e.currentTarget.dataset.dragged) { e.preventDefault(); e.stopPropagation(); }
+      },
+      openSheet: () => S({ sheetOpen: true, sheetCinema: false, date: null, format: null, showtime: null }),
+      closeSheet: () => S({ sheetOpen: false }),
+      stop: (e) => e.stopPropagation(),
+      sheetOpen: st.sheetOpen,
+      sheetCinema: st.sheetCinema,
+      sheetCinemaValue: st.sheetCinema ? '台北長春國賓影城' : null,
+      pickCinema: () => S({ sheetCinema: true }),
+      sheetDates: [
+        { date: '4/10', day: '當日' }, { date: '4/11', day: '星期六' }, { date: '4/12', day: '星期日' },
+        { date: '4/13', day: '星期一' }, { date: '4/14', day: '星期二' },
+      ].map((d, i) => ({ ...d, sel: st.date === i, onPick: () => S({ date: i }) })),
+      sheetDatePicked: st.date !== null,
+      sheetFormats: ['數位', 'D-Box'].map((name, i) => ({ name, sel: st.format === i, onPick: () => S({ format: i }) })),
+      sheetFormatPicked: st.format !== null,
+      sheetShowtimes: ['10:50', '11:50', '12:50', '13:50', '14:50', '20:00']
+        .map((time, i) => ({ time, hall: '1廳 145席', sel: st.showtime === i, onPick: () => S({ showtime: i }) })),
+      sheetBtnVariant: st.showtime !== null ? 'next' : 'disabled',
+      sheetNext: () => { if (st.showtime !== null) S({ sheetOpen: false, screen: 'seats' }); },
+      // seats
+      takenSeats, seats: st.seats, seatLabels, seatCount: st.seats.length,
+      toggleSeat: (id) => S(s => {
+        const has = s.seats.includes(id);
+        if (!has && s.seats.length >= maxSeats) return null;
+        return { seats: has ? s.seats.filter(x => x !== id) : [...s.seats, id] };
+      }),
+      rail0: railFor(0), rail1: railFor(1), rail2: railFor(2), rail3: railFor(3),
+      seatZoom: st.seatZoom,
+      seatPinchDown: (e) => {
+        if (e.pointerType !== 'touch') return;
+        const el = e.currentTarget;
+        const pts = el._pts || (el._pts = new Map());
+        pts.set(e.pointerId, [e.clientX, e.clientY]);
+        if (pts.size === 2) {
+          const [a, b] = [...pts.values()];
+          el._d0 = Math.hypot(a[0] - b[0], a[1] - b[1]);
+          el._z0 = this.state.seatZoom;
+        }
+      },
+      seatPinchMove: (e) => {
+        if (e.pointerType !== 'touch') return;
+        const el = e.currentTarget;
+        const pts = el._pts;
+        if (!pts || !pts.has(e.pointerId)) return;
+        pts.set(e.pointerId, [e.clientX, e.clientY]);
+        if (pts.size === 2 && el._d0) {
+          e.preventDefault();
+          const [a, b] = [...pts.values()];
+          const d = Math.hypot(a[0] - b[0], a[1] - b[1]);
+          const z = Math.min(1.8, Math.max(0.6, el._z0 * (d / el._d0)));
+          S({ seatZoom: Math.round(z * 100) / 100 });
+        }
+      },
+      seatWheelZoom: (e) => {
+        e.preventDefault();
+        const dir = e.deltaY < 0 ? 0.1 : -0.1;
+        S(s => ({ seatZoom: Math.min(1.8, Math.max(0.6, Math.round((s.seatZoom + dir) * 100) / 100)) }));
+      },
+      seatPinchEnd: (e) => {
+        const el = e.currentTarget;
+        if (el._pts) { el._pts.delete(e.pointerId); if (el._pts.size < 2) el._d0 = null; }
+      },
+      seatsBtnVariant: st.seats.length ? 'next' : 'disabled',
+      seatsNext: () => { if (st.seats.length) S({ screen: 'types' }); },
+      backDetail: () => S({ screen: 'detail' }),
+      exit: () => this.reset(),
+      // ticket types
+      ticketTypes, remaining,
+      typesRailStep: picked > 0 ? 1 : 0,
+      typesBtnVariant: st.seats.length && remaining === 0 ? 'next' : 'disabled',
+      typesNext: () => { if (st.seats.length && remaining === 0) S({ screen: 'meals' }); },
+      backSeats: () => S({ screen: 'seats' }),
+      // meals
+      mealTabs: ['精選組合', '爆米花', '飲料'],
+      mealTab: st.mealTab, setMealTab: (t) => { if (t === '爆米花') S({ mealTab: t }); },
+      mealTabHasItems: st.mealTab === '爆米花', mealTabEmpty: st.mealTab !== '爆米花',
+      mealItems,
+      mealsNext: () => S({ screen: 'summary' }),
+      backTypes: () => S({ screen: 'types' }),
+      // summary
+      lineItems, feeText: fee + '元', totalText: total + '元',
+      backMeals: () => S({ screen: 'meals' }),
+      goPayment: () => S({ payOpen: true }),
+      payStored: () => {},
+      // payment
+      invoice: st.invoice, setInvoice: (v) => S({ invoice: v }),
+      isCarrier: st.invoice === '歸戶',
+      carrier: st.carrier, setCarrier: (e) => S({ carrier: e.target.value }),
+      cardNo: st.cardNo,
+      setCardNo: (e) => { const d = e.target.value.replace(/\D/g, '').slice(0, 16); S({ cardNo: d.replace(/(\d{4})(?=\d)/g, '$1 ') }); },
+      expiry: st.expiry,
+      setExpiry: (e) => { const d = e.target.value.replace(/\D/g, '').slice(0, 4); S({ expiry: d.length > 2 ? d.slice(0, 2) + '/' + d.slice(2) : d }); },
+      cvv: st.cvv,
+      setCvv: (e) => S({ cvv: e.target.value.replace(/\D/g, '').slice(0, 3) }),
+      cvvType: st.showCvv ? 'text' : 'password',
+      toggleCvv: () => S(s => ({ showCvv: !s.showCvv })),
+      payBtnVariant: cardValid ? 'next' : 'disabled',
+      payNow: () => { if (cardValid) S({ screen: 'ticket', payOpen: false, bookedSeats: seatLabels }); },
+      backSummary: () => S({ payOpen: false }),
+      // ticket / my tickets
+      ticketSeats: st.bookedSeats.length ? st.bookedSeats : (seatLabels.length ? seatLabels : ['2 排 4 號', '2 排 5 號']),
+      confirmTicket: () => this.reset(),
+      isStubView: st.ticketView === 'stub', isTicketView: st.ticketView === 'ticket',
+      stubTone: st.ticketView === 'stub' ? 'accent' : 'default',
+      ticketTone: st.ticketView === 'ticket' ? 'accent' : 'default',
+      viewStub: () => S({ ticketView: 'stub' }),
+      viewTicket: () => S({ ticketView: 'ticket' }),
+    };
+  }
+}
+</script>
+</body>
+</html>
