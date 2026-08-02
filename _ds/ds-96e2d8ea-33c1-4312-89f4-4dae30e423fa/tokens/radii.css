@@ -1,0 +1,8 @@
+:root{
+  --radius-xs:2px;    /* seat body */
+  --radius-sm:5px;    /* buttons, fields, chips, cards in a booking flow */
+  --radius-md:10px;   /* counters, nav tiles, movie card */
+  --radius-pill:50px; /* ticket-type row */
+  --radius-full:100px;/* tags */
+  --radius-seat-back:3px 3px 1px 1px; /* seat back-rest */
+}

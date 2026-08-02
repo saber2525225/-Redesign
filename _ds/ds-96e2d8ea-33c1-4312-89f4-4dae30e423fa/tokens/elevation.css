@@ -1,0 +1,10 @@
+/* There is exactly one drop shadow in the source (rgba(0,0,0,.25)); everything
+   else that reads as an outline is an INSET ring so selection never reflows. */
+:root{
+  --ring-1:inset 0 0 0 1px var(--border-default);
+  --ring-1-muted:inset 0 0 0 1px var(--border-muted);
+  --ring-2-selected:inset 0 0 0 2px var(--border-selected);
+  --ring-1-brand:inset 0 0 0 1px var(--brand);
+  --shadow-overlay:0 4px 4px rgba(0,0,0,.25);
+  --blur-sheet:blur(40px); /* @kind other */
+}

@@ -1,0 +1,10 @@
+/* Mobile-first. The source frame is a 393pt iPhone screen with a 20px gutter,
+   giving a 353px content column that most components inherit as their width. */
+:root{
+  --screen-width:393px;
+  --gutter:20px;
+  --content-width:353px;
+  --header-height:96px;
+  --tabbar-height:96px;
+  --touch-target:44px;
+}

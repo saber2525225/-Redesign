@@ -1,0 +1,52 @@
+/* Palette — every value transcribed from the .fig (see figma-src/fig-tokens.css
+   for the raw Figma Variables layer this builds on). */
+:root{
+  /* Base ramp */
+  --amb-ink-900:#171626;   /* background / primary-2 */
+  --amb-ink-800:#222432;   /* card_background */
+  --amb-ink-700:#242846;   /* button */
+  --amb-white:#FFFFFF;     /* sencondary / text-primary / token */
+  --amb-gray-100:#D1D1D4;  /* text/bright gray */
+  --amb-gray-400:#8E8E93;  /* text/gray */
+  --amb-gray-700:#515155;  /* text/dark gray */
+  --amb-magenta:#E40062;   /* primary */
+  --amb-cyan:#04B1D4;      /* text/Heading — the interaction accent */
+
+  /* Surfaces */
+  --surface-app:var(--amb-ink-900);
+  --surface-card:var(--amb-ink-800);
+  --surface-control:var(--amb-ink-700);
+  --surface-inverse:var(--amb-gray-100);
+
+  /* Text */
+  --text-strong:var(--amb-white);
+  --text-default:var(--amb-gray-100);
+  --text-muted:var(--amb-gray-400);
+  --text-disabled:var(--amb-gray-700);
+  --text-accent:var(--amb-cyan);
+  --text-on-brand:var(--amb-white);
+
+  /* Actions */
+  --brand:var(--amb-magenta);
+  --brand-fg:var(--amb-white);
+  --accent:var(--amb-cyan);
+  --accent-fg:var(--amb-white);
+  --action-disabled:var(--amb-gray-400);
+
+  /* Borders — the system draws borders as inset box-shadows, never CSS borders,
+     so a 1px rest / 2px selected ring never shifts layout. */
+  --border-default:var(--amb-gray-100);
+  --border-selected:var(--amb-cyan);
+  --border-muted:var(--amb-gray-400);
+
+  /* Seat states */
+  --seat-available:var(--amb-white);
+  --seat-taken:var(--amb-gray-700);
+  --seat-selected:var(--amb-cyan);
+
+  /* Links */
+  --link:var(--amb-cyan);
+  --link-hover:var(--amb-white);
+}
+a{color:var(--link);text-decoration:none}
+a:hover{color:var(--link-hover)}

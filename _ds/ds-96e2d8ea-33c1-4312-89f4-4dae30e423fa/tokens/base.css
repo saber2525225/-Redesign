@@ -1,0 +1,10 @@
+/* Opt-in page reset for full-screen recreations. */
+.amb-screen{
+  background:var(--surface-app);
+  color:var(--text-default);
+  font-family:var(--font-tc);
+  font-size:var(--text-caption);
+  line-height:var(--lh-normal);
+  -webkit-font-smoothing:antialiased;
+}
+.amb-screen *{box-sizing:border-box}

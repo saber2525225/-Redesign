@@ -1,0 +1,5 @@
+/* Bitmaps shipped with the system (exported from the source .fig).
+   url()s are relative to THIS file. Vector glyphs live in components/icons/Icon.jsx. */
+.amb-logo-wordmark{background:url(./logo-ambassador-wordmark.png) 50% 37%/100% auto no-repeat}
+.amb-img--poster-sample{background:url(./poster-queer.jpg) center/cover no-repeat}
+.amb-img--barcode{background:url(./barcode.png) center/contain no-repeat}

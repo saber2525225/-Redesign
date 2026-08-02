@@ -1,0 +1,18 @@
+/* Spacing. The file is NOT on a strict 4/8 grid — 5px and 10px paddings are
+   used verbatim and must not be snapped. */
+:root{
+  --space-1:4px;
+  --space-1-5:5px;
+  --space-2:8px;
+  --space-2-5:10px;
+  --space-3:12px;
+  --space-4:16px;
+  --space-5:20px;
+  --space-6:24px;
+  --space-7:28px;
+  --space-9:36px;
+  --space-10:40px;
+  --space-12:48px;
+  --space-15:60px;
+  --space-20:80px;
+}

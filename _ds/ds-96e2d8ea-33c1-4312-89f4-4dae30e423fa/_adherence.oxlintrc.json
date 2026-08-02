@@ -1,0 +1,471 @@
+{
+  "plugins": [
+    "react",
+    "import"
+  ],
+  "rules": {
+    "react/forbid-elements": [
+      "warn",
+      {
+        "forbid": []
+      }
+    ],
+    "no-restricted-imports": [
+      "warn",
+      {
+        "patterns": [
+          {
+            "group": [
+              "components/booking/**",
+              "components/core/**",
+              "components/forms/**",
+              "components/icons/**",
+              "components/media/**",
+              "components/navigation/**",
+              "ui_kits/mobile-app/**"
+            ],
+            "message": "Import design-system components from 'index.js', not component internals."
+          }
+        ]
+      }
+    ],
+    "no-restricted-syntax": [
+      "warn",
+      {
+        "selector": "Literal[value=/#[0-9a-fA-F]{3,8}\\b/]",
+        "message": "Raw hex color — use a design-system color token via var()."
+      },
+      {
+        "selector": "Literal[value=/\\b\\d+px\\b/]",
+        "message": "Raw px value — use a design-system spacing token via var()."
+      },
+      {
+        "selector": "Literal[value=/font-family\\s*:\\s*(?!['\\\"]?(?:Noto Sans TC|Noto Sans|Open Sans|Roboto))/i]",
+        "message": "Font not provided by the design system. Available: Noto Sans TC, Noto Sans, Open Sans, Roboto."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='AppHeader'] > JSXAttribute > JSXIdentifier[name!=/^(?:variant|title|onBack|onSearch|onFavourite|onClose|style|key|ref|className|style|children)$/]",
+        "message": "<AppHeader> doesn't accept that prop. Declared props: variant, title, onBack, onSearch, onFavourite, onClose, style."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='AppHeader'] > JSXAttribute[name.name='variant'] > Literal[value!=/^(?:home|detail|booking)$/]",
+        "message": "<AppHeader> variant must be one of 'home' | 'detail' | 'booking'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='BookingSheet'] > JSXAttribute > JSXIdentifier[name!=/^(?:cinema|dates|selectedDate|onSelectDate|formats|selectedFormat|onSelectFormat|showtimes|selectedShowtime|onSelectShowtime|onSelectCinema|onNext|style|key|ref|className|style|children)$/]",
+        "message": "<BookingSheet> doesn't accept that prop. Declared props: cinema, dates, selectedDate, onSelectDate, formats, selectedFormat, onSelectFormat, showtimes, selectedShowtime, onSelectShowtime, onSelectCinema, onNext, style."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Button'] > JSXAttribute > JSXIdentifier[name!=/^(?:variant|children|fullWidth|disabled|onClick|style|key|ref|className|style|children)$/]",
+        "message": "<Button> doesn't accept that prop. Declared props: variant, children, fullWidth, disabled, onClick, style."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Button'] > JSXAttribute[name.name='variant'] > Literal[value!=/^(?:book|next|disabled|credit|cancel)$/]",
+        "message": "<Button> variant must be one of 'book' | 'next' | 'disabled' | 'credit' | 'cancel'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='CountBadge'] > JSXAttribute > JSXIdentifier[name!=/^(?:count|active|style|key|ref|className|style|children)$/]",
+        "message": "<CountBadge> doesn't accept that prop. Declared props: count, active, style."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='DateChip'] > JSXAttribute > JSXIdentifier[name!=/^(?:date|day|selected|onClick|style|key|ref|className|style|children)$/]",
+        "message": "<DateChip> doesn't accept that prop. Declared props: date, day, selected, onClick, style."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='FieldBox'] > JSXAttribute > JSXIdentifier[name!=/^(?:variant|value|placeholder|selected|onClick|style|key|ref|className|style|children)$/]",
+        "message": "<FieldBox> doesn't accept that prop. Declared props: variant, value, placeholder, selected, onClick, style."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='FieldBox'] > JSXAttribute[name.name='variant'] > Literal[value!=/^(?:search|select|input)$/]",
+        "message": "<FieldBox> variant must be one of 'search' | 'select' | 'input'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='FormatChip'] > JSXAttribute > JSXIdentifier[name!=/^(?:children|selected|onClick|style|key|ref|className|style|children)$/]",
+        "message": "<FormatChip> doesn't accept that prop. Declared props: children, selected, onClick, style."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Icon'] > JSXAttribute > JSXIdentifier[name!=/^(?:name|size|width|height|color|className|style|key|ref|className|style|children)$/]",
+        "message": "<Icon> doesn't accept that prop. Declared props: name, size, width, height, color, className, style."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='InvoiceOptions'] > JSXAttribute > JSXIdentifier[name!=/^(?:options|value|onChange|fill|style|key|ref|className|style|children)$/]",
+        "message": "<InvoiceOptions> doesn't accept that prop. Declared props: options, value, onChange, fill, style."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='MinusIcon'] > JSXAttribute > JSXIdentifier[name!=/^(?:size|color|style|key|ref|className|style|children)$/]",
+        "message": "<MinusIcon> doesn't accept that prop. Declared props: size, color, style."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='MovieCard'] > JSXAttribute > JSXIdentifier[name!=/^(?:title|subtitle|poster|width|onClick|style|key|ref|className|style|children)$/]",
+        "message": "<MovieCard> doesn't accept that prop. Declared props: title, subtitle, poster, width, onClick, style."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='MovieTicket'] > JSXAttribute > JSXIdentifier[name!=/^(?:title|venue|datetime|seats|poster|notchColor|style|key|ref|className|style|children)$/]",
+        "message": "<MovieTicket> doesn't accept that prop. Declared props: title, venue, datetime, seats, poster, notchColor, style."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='PlusIcon'] > JSXAttribute > JSXIdentifier[name!=/^(?:size|color|style|key|ref|className|style|children)$/]",
+        "message": "<PlusIcon> doesn't accept that prop. Declared props: size, color, style."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='QuestionIcon'] > JSXAttribute > JSXIdentifier[name!=/^(?:size|color|style|key|ref|className|style|children)$/]",
+        "message": "<QuestionIcon> doesn't accept that prop. Declared props: size, color, style."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Seat'] > JSXAttribute > JSXIdentifier[name!=/^(?:size|state|label|onClick|style|key|ref|className|style|children)$/]",
+        "message": "<Seat> doesn't accept that prop. Declared props: size, state, label, onClick, style."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Seat'] > JSXAttribute[name.name='size'] > Literal[value!=/^(?:sm|lg)$/]",
+        "message": "<Seat> size must be one of 'sm' | 'lg'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Seat'] > JSXAttribute[name.name='state'] > Literal[value!=/^(?:available|taken|selected)$/]",
+        "message": "<Seat> state must be one of 'available' | 'taken' | 'selected'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='SeatMap'] > JSXAttribute > JSXIdentifier[name!=/^(?:rows|columns|size|taken|selected|onToggle|showScreen|style|key|ref|className|style|children)$/]",
+        "message": "<SeatMap> doesn't accept that prop. Declared props: rows, columns, size, taken, selected, onToggle, showScreen, style."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='SeatMap'] > JSXAttribute[name.name='size'] > Literal[value!=/^(?:sm|lg)$/]",
+        "message": "<SeatMap> size must be one of 'sm' | 'lg'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='SectionTabs'] > JSXAttribute > JSXIdentifier[name!=/^(?:items|active|onSelect|style|key|ref|className|style|children)$/]",
+        "message": "<SectionTabs> doesn't accept that prop. Declared props: items, active, onSelect, style."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='ShowtimeChip'] > JSXAttribute > JSXIdentifier[name!=/^(?:time|hall|selected|onClick|style|key|ref|className|style|children)$/]",
+        "message": "<ShowtimeChip> doesn't accept that prop. Declared props: time, hall, selected, onClick, style."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='SpinBox'] > JSXAttribute > JSXIdentifier[name!=/^(?:variant|onIncrement|onDecrement|style|key|ref|className|style|children)$/]",
+        "message": "<SpinBox> doesn't accept that prop. Declared props: variant, onIncrement, onDecrement, style."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='SpinBox'] > JSXAttribute[name.name='variant'] > Literal[value!=/^(?:default|add-only)$/]",
+        "message": "<SpinBox> variant must be one of 'default' | 'add-only'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='StepProgress'] > JSXAttribute > JSXIdentifier[name!=/^(?:steps|current|width|style|key|ref|className|style|children)$/]",
+        "message": "<StepProgress> doesn't accept that prop. Declared props: steps, current, width, style."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='TabBar'] > JSXAttribute > JSXIdentifier[name!=/^(?:active|onSelect|style|key|ref|className|style|children)$/]",
+        "message": "<TabBar> doesn't accept that prop. Declared props: active, onSelect, style."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='TabBar'] > JSXAttribute[name.name='active'] > Literal[value!=/^(?:home|tickets|member)$/]",
+        "message": "<TabBar> active must be one of 'home' | 'tickets' | 'member'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Tag'] > JSXAttribute > JSXIdentifier[name!=/^(?:children|tone|style|key|ref|className|style|children)$/]",
+        "message": "<Tag> doesn't accept that prop. Declared props: children, tone, style."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='Tag'] > JSXAttribute[name.name='tone'] > Literal[value!=/^(?:default|accent)$/]",
+        "message": "<Tag> tone must be one of 'default' | 'accent'."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='TicketIcon'] > JSXAttribute > JSXIdentifier[name!=/^(?:size|color|style|key|ref|className|style|children)$/]",
+        "message": "<TicketIcon> doesn't accept that prop. Declared props: size, color, style."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='TicketStub'] > JSXAttribute > JSXIdentifier[name!=/^(?:title|subtitle|venue|datetime|seats|poster|style|key|ref|className|style|children)$/]",
+        "message": "<TicketStub> doesn't accept that prop. Declared props: title, subtitle, venue, datetime, seats, poster, style."
+      },
+      {
+        "selector": "JSXOpeningElement[name.name='TicketTypeRow'] > JSXAttribute > JSXIdentifier[name!=/^(?:name|price|count|onIncrement|onDecrement|style|key|ref|className|style|children)$/]",
+        "message": "<TicketTypeRow> doesn't accept that prop. Declared props: name, price, count, onIncrement, onDecrement, style."
+      }
+    ]
+  },
+  "overrides": [
+    {
+      "files": [
+        "**/index.js"
+      ],
+      "rules": {
+        "no-restricted-imports": "off"
+      }
+    }
+  ],
+  "x-omelette": {
+    "components": {
+      "AppHeader": {
+        "replaces": []
+      },
+      "BookingSheet": {
+        "replaces": []
+      },
+      "Button": {
+        "replaces": []
+      },
+      "CountBadge": {
+        "replaces": []
+      },
+      "DateChip": {
+        "replaces": []
+      },
+      "FieldBox": {
+        "replaces": []
+      },
+      "FormatChip": {
+        "replaces": []
+      },
+      "Icon": {
+        "replaces": []
+      },
+      "InvoiceOptions": {
+        "replaces": []
+      },
+      "MinusIcon": {
+        "replaces": []
+      },
+      "MovieCard": {
+        "replaces": []
+      },
+      "MovieTicket": {
+        "replaces": []
+      },
+      "PlusIcon": {
+        "replaces": []
+      },
+      "QuestionIcon": {
+        "replaces": []
+      },
+      "Seat": {
+        "replaces": []
+      },
+      "SeatMap": {
+        "replaces": []
+      },
+      "SectionTabs": {
+        "replaces": []
+      },
+      "ShowtimeChip": {
+        "replaces": []
+      },
+      "SpinBox": {
+        "replaces": []
+      },
+      "StepProgress": {
+        "replaces": []
+      },
+      "TabBar": {
+        "replaces": []
+      },
+      "Tag": {
+        "replaces": []
+      },
+      "TicketIcon": {
+        "replaces": []
+      },
+      "TicketStub": {
+        "replaces": []
+      },
+      "TicketTypeRow": {
+        "replaces": []
+      }
+    },
+    "tokens": [
+      "--accent",
+      "--accent-fg",
+      "--action-disabled",
+      "--amb-cyan",
+      "--amb-gray-100",
+      "--amb-gray-400",
+      "--amb-gray-700",
+      "--amb-ink-700",
+      "--amb-ink-800",
+      "--amb-ink-900",
+      "--amb-magenta",
+      "--amb-white",
+      "--background",
+      "--blur-sheet",
+      "--border-default",
+      "--border-muted",
+      "--border-selected",
+      "--brand",
+      "--brand-fg",
+      "--button",
+      "--card-background",
+      "--content-width",
+      "--font-latin",
+      "--font-num",
+      "--font-system",
+      "--font-tc",
+      "--gutter",
+      "--header-height",
+      "--lh-normal",
+      "--lh-snug",
+      "--lh-tight",
+      "--link",
+      "--link-hover",
+      "--primary",
+      "--primary-2",
+      "--radius-full",
+      "--radius-md",
+      "--radius-pill",
+      "--radius-seat-back",
+      "--radius-sm",
+      "--radius-xs",
+      "--ring-1",
+      "--ring-1-brand",
+      "--ring-1-muted",
+      "--ring-2-selected",
+      "--screen-width",
+      "--seat-available",
+      "--seat-selected",
+      "--seat-taken",
+      "--sencondary",
+      "--shadow-overlay",
+      "--space-1",
+      "--space-1-5",
+      "--space-10",
+      "--space-12",
+      "--space-15",
+      "--space-2",
+      "--space-2-5",
+      "--space-20",
+      "--space-3",
+      "--space-4",
+      "--space-5",
+      "--space-6",
+      "--space-7",
+      "--space-9",
+      "--surface-app",
+      "--surface-card",
+      "--surface-control",
+      "--surface-inverse",
+      "--tabbar-height",
+      "--text-accent",
+      "--text-body",
+      "--text-bright-gray",
+      "--text-caption",
+      "--text-dark-gray",
+      "--text-default",
+      "--text-disabled",
+      "--text-display",
+      "--text-gray",
+      "--text-h1",
+      "--text-h2",
+      "--text-heading",
+      "--text-muted",
+      "--text-on-brand",
+      "--text-primary",
+      "--text-strong",
+      "--text-title",
+      "--token",
+      "--touch-target",
+      "--tracking-tight",
+      "--tracking-wide",
+      "--weight-bold",
+      "--weight-medium",
+      "--weight-regular"
+    ],
+    "tokenKinds": {
+      "--background": "color",
+      "--button": "color",
+      "--card-background": "color",
+      "--primary-2": "color",
+      "--primary": "color",
+      "--sencondary": "color",
+      "--text-bright-gray": "color",
+      "--text-dark-gray": "color",
+      "--text-gray": "color",
+      "--text-heading": "color",
+      "--text-primary": "color",
+      "--token": "color",
+      "--amb-ink-900": "color",
+      "--amb-ink-800": "color",
+      "--amb-ink-700": "color",
+      "--amb-white": "color",
+      "--amb-gray-100": "color",
+      "--amb-gray-400": "color",
+      "--amb-gray-700": "color",
+      "--amb-magenta": "color",
+      "--amb-cyan": "color",
+      "--surface-app": "color",
+      "--surface-card": "color",
+      "--surface-control": "color",
+      "--surface-inverse": "color",
+      "--text-strong": "font",
+      "--text-default": "font",
+      "--text-muted": "font",
+      "--text-disabled": "font",
+      "--text-accent": "font",
+      "--text-on-brand": "font",
+      "--brand": "color",
+      "--brand-fg": "color",
+      "--accent": "color",
+      "--accent-fg": "color",
+      "--action-disabled": "color",
+      "--border-default": "color",
+      "--border-selected": "color",
+      "--border-muted": "color",
+      "--seat-available": "color",
+      "--seat-taken": "color",
+      "--seat-selected": "color",
+      "--link": "color",
+      "--link-hover": "color",
+      "--font-tc": "font",
+      "--font-latin": "font",
+      "--font-num": "font",
+      "--font-system": "font",
+      "--text-display": "font",
+      "--text-title": "font",
+      "--text-h1": "font",
+      "--text-h2": "font",
+      "--text-body": "font",
+      "--text-caption": "font",
+      "--weight-regular": "font",
+      "--weight-medium": "font",
+      "--weight-bold": "font",
+      "--lh-tight": "other",
+      "--lh-snug": "other",
+      "--lh-normal": "other",
+      "--tracking-tight": "font",
+      "--tracking-wide": "font",
+      "--space-1": "spacing",
+      "--space-1-5": "spacing",
+      "--space-2": "spacing",
+      "--space-2-5": "spacing",
+      "--space-3": "spacing",
+      "--space-4": "spacing",
+      "--space-5": "spacing",
+      "--space-6": "spacing",
+      "--space-7": "spacing",
+      "--space-9": "spacing",
+      "--space-10": "spacing",
+      "--space-12": "spacing",
+      "--space-15": "spacing",
+      "--space-20": "spacing",
+      "--radius-xs": "radius",
+      "--radius-sm": "radius",
+      "--radius-md": "radius",
+      "--radius-pill": "radius",
+      "--radius-full": "radius",
+      "--radius-seat-back": "radius",
+      "--ring-1": "color",
+      "--ring-1-muted": "color",
+      "--ring-2-selected": "color",
+      "--ring-1-brand": "color",
+      "--shadow-overlay": "shadow",
+      "--blur-sheet": "other",
+      "--screen-width": "spacing",
+      "--gutter": "spacing",
+      "--content-width": "spacing",
+      "--header-height": "spacing",
+      "--tabbar-height": "spacing",
+      "--touch-target": "spacing"
+    },
+    "fontFamilies": [
+      "Noto Sans",
+      "Noto Sans TC",
+      "Open Sans",
+      "Roboto"
+    ]
+  }
+}

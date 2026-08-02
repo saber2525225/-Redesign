@@ -1,0 +1,28 @@
+/* Type. Chinese UI text is Noto Sans TC; Latin titles and numerals fall to
+   Open Sans / Roboto exactly as the source file specifies per layer. */
+:root{
+  --font-tc:"Noto Sans TC","Noto Sans",-apple-system,BlinkMacSystemFont,"Segoe UI","Helvetica Neue",Arial,sans-serif;
+  --font-latin:"Open Sans",-apple-system,BlinkMacSystemFont,"Segoe UI","Helvetica Neue",Arial,sans-serif;
+  --font-num:Roboto,"Noto Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
+  /* The .fig uses SF Pro Text for iOS chrome. It is not redistributable, so the
+     token resolves to the platform UI font — SF Pro on Apple devices. */
+  --font-system:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+
+  --text-display:48px;   /* SF Pro Text Bold — specimen headline */
+  --text-title:32px;     /* Open Sans Bold — film title on a ticket stub */
+  --text-h1:24px;        /* Noto Sans TC Bold */
+  --text-h2:20px;        /* Noto Sans TC Bold — buttons, showtime, price */
+  --text-body:16px;      /* Noto Sans TC — labels, section headings */
+  --text-caption:14px;   /* Noto Sans TC — body copy, metadata, tags */
+
+  --weight-regular:400;
+  --weight-medium:500;
+  --weight-bold:700;
+
+  --lh-tight:1;   /* @kind other */   /* buttons, chips, single-line labels */
+  --lh-snug:1.2;  /* @kind other */   /* tags, two-line chips */
+  --lh-normal:1.5;/* @kind other */   /* body copy, nav labels */
+
+  --tracking-tight:0.02em;
+  --tracking-wide:0.04em;
+}

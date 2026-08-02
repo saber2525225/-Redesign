@@ -1,0 +1,17 @@
+/* Generated from Figma Variables. First mode = :root default.
+   FLOAT tokens are unitless — multiply by 1px in calc() where a length is needed. */
+
+:root {
+  --background: rgb(23,22,38); /* @kind color */
+  --button: rgb(36,40,70); /* @kind color */
+  --card-background: rgb(34,36,50); /* @kind color */
+  --primary-2: rgb(23,22,38); /* @kind color */
+  --primary: rgb(228,0,98); /* @kind color */
+  --sencondary: rgb(255,255,255); /* @kind color */
+  --text-bright-gray: rgb(209,209,212); /* @kind color */
+  --text-dark-gray: rgb(81,81,85); /* @kind color */
+  --text-gray: rgb(142,142,147); /* @kind color */
+  --text-heading: rgb(4,177,212); /* @kind color */
+  --text-primary: rgb(255,255,255); /* @kind color */
+  --token: rgb(255,255,255); /* @kind color */
+}

@@ -1,0 +1,5 @@
+/* Webfonts. The .fig references Noto Sans TC, Noto Sans, Open Sans and Roboto —
+   all four are Google Fonts and are loaded from the Google Fonts CDN.
+   SF Pro Text appears 5x in the source (iOS system UI mock-ups); it is NOT
+   redistributable, so it maps to the platform system stack. */
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Sans:wght@400;500;700&family=Open+Sans:wght@400;600;700&family=Roboto:wght@400;500;700&display=swap');
